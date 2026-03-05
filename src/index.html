@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework004 (Javascript)</title>
+    <link rel="stylesheet" href="./output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+      }
+      dialog {
+        margin: auto;
+      }
+    </style>
+  </head>
+
+  <body class="bg-blue-300">
+    <div class="p-10 max-w-5xl m-auto">
+      <!-- header -->
+      <div class="flex justify-between mb-10">
+        <h1 class="text-3xl font-bold">Task List</h1>
+
+        <button
+          id="addBtn"
+          class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-800"
+        >
+          Add Task
+        </button>
+      </div>
+
+      <!-- table header -->
+      <div
+        class="bg-white flex justify-around rounded-3xl h-16 items-center font-bold text-lg"
+      >
+        <div class="text-cyan-400">Task</div>
+        <div class="text-cyan-400">Priority</div>
+        <div class="text-cyan-400">Status</div>
+        <div class="text-amber-500">Action</div>
+      </div>
+
+      <!-- task list -->
+      <ul id="taskList" class="mt-6 space-y-4"></ul>
+    </div>
+
+    <!-- add / edit dialog -->
+    <dialog id="taskDialog" class="rounded-lg p-6 w-96">
+      <h2 id="dialogTitle" class="text-xl font-bold mb-4">Add Task</h2>
+
+      <label class="font-semibold">Task</label>
+      <input
+        id="taskInput"
+        type="text"
+        class="border w-full p-2 rounded mb-4"
+      />
+
+      <label class="font-semibold">Priority</label>
+
+      <div class="flex gap-3 mt-2 mb-4">
+        <button
+          type="button"
+          class="priority border border-red-500 text-red-500 px-3 py-1 rounded-full hover:bg-red-500 hover:text-white"
+        >
+          High
+        </button>
+
+        <button
+          type="button"
+          class="priority border border-yellow-500 text-yellow-500 px-3 py-1 rounded-full hover:bg-yellow-500 hover:text-white"
+        >
+          Medium
+        </button>
+
+        <button
+          type="button"
+          class="priority border border-green-500 text-green-500 px-3 py-1 rounded-full hover:bg-green-500 hover:text-white"
+        >
+          Low
+        </button>
+      </div>
+
+      <label class="font-semibold">Status</label>
+
+      <div class="flex gap-3 mt-2 mb-6">
+        <button
+          type="button"
+          class="status border border-cyan-500 text-cyan-500 px-3 py-1 rounded-full hover:bg-cyan-500 hover:text-white"
+        >
+          To Do
+        </button>
+
+        <button
+          type="button"
+          class="status border border-cyan-500 text-cyan-500 px-3 py-1 rounded-full hover:bg-cyan-500 hover:text-white"
+        >
+          Progress
+        </button>
+
+        <button
+          type="button"
+          class="status border border-cyan-500 text-cyan-500 px-3 py-1 rounded-full hover:bg-cyan-500 hover:text-white"
+        >
+          Done
+        </button>
+      </div>
+
+      <div class="flex justify-end gap-4">
+        <button
+          type="button"
+          onclick="taskDialog.close()"
+          class="px-4 py-1 bg-gray-300 rounded"
+        >
+          Cancel
+        </button>
+
+        <button
+          id="saveBtn"
+          type="button"
+          class="px-4 py-1 bg-purple-600 text-white rounded"
+        >
+          Save
+        </button>
+      </div>
+    </dialog>
+
+    <!-- delete confirm -->
+    <dialog id="deleteDialog" class="rounded-xl p-6 text-center w-80 gap-5">
+      <h2 class="text-red-600 font-bold text-xl mb-6">Are you sure?</h2>
+
+      <i class="fa-solid fa-triangle-exclamation text-red-600 text-7xl mb-6"></i>
+
+      <div class="flex justify-center gap-6">
+        <button
+          id="confirmDelete"
+          type="button"
+          class="bg-red-500 text-white px-4 py-1 rounded hover:bg-red-600"
+        >
+          Yes
+        </button>
+
+        <button
+          type="button"
+          onclick="deleteDialog.close()"
+          class="bg-blue-500 text-white px-4 py-1 rounded hover:bg-blue-600"
+        >
+          No
+        </button>
+      </div>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
